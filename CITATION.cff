@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Data and R code: indigenous fish diversity, availability and market price in the fish markets of Narsingdi district, Bangladesh"
+type: dataset
+version: 1.0.0
+date-released: 2026-12-30
+license: CC-BY-4.0
+authors:
+  - family-names: Khadiza
+    given-names: Umme
+    orcid: "https://orcid.org/0009-0006-5629-5532"
+    affiliation: "Sher-e-Bangla Agricultural University"
+  - family-names: Akter
+    given-names: Jenuk
+    affiliation: "Sher-e-Bangla Agricultural University"
+  - family-names: Sakib
+    given-names: Md. Nazmus
+    orcid: "https://orcid.org/0009-0001-6550-1047"
+    affiliation: "Sher-e-Bangla Agricultural University"
+  - family-names: Rifat
+    given-names: Ruhul Amin
+    affiliation: "Sher-e-Bangla Agricultural University"
+  - family-names: Habib
+    given-names: Kazi Ahsan
+    orcid: "https://orcid.org/0000-0002-8989-5175"
+    affiliation: "Sher-e-Bangla Agricultural University"
+keywords: [indigenous fish, fish market, availability, price, Narsingdi, Bangladesh]

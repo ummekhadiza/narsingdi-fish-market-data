@@ -1,0 +1,15 @@
+{
+  "title": "Data and R code: indigenous fish diversity, availability and market price in the fish markets of Narsingdi district, Bangladesh",
+  "upload_type": "dataset",
+  "description": "Price records (BDT per kg) of 35 indigenous fish species from 19 fish markets in six upazilas of Narsingdi district, Bangladesh, surveyed February-September 2026, with the questionnaire tables, data dictionary, validation log and the R scripts used for all analyses and figures. No seller names or phone numbers are included.",
+  "creators": [
+    {"name": "Khadiza, Umme", "affiliation": "Sher-e-Bangla Agricultural University, Dhaka, Bangladesh", "orcid": "0009-0006-5629-5532"},
+    {"name": "Akter, Jenuk", "affiliation": "Sher-e-Bangla Agricultural University, Dhaka, Bangladesh"},
+    {"name": "Sakib, Md. Nazmus", "affiliation": "Sher-e-Bangla Agricultural University, Dhaka, Bangladesh", "orcid": "0009-0001-6550-1047"},
+    {"name": "Rifat, Ruhul Amin", "affiliation": "Sher-e-Bangla Agricultural University, Dhaka, Bangladesh"},
+    {"name": "Habib, Kazi Ahsan", "affiliation": "Sher-e-Bangla Agricultural University, Dhaka, Bangladesh", "orcid": "0000-0002-8989-5175"}
+  ],
+  "keywords": ["indigenous fish", "fish market", "availability", "price", "Narsingdi", "Bangladesh"],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

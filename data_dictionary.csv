@@ -1,0 +1,48 @@
+File,Column,Meaning
+fish_prices_clean.csv,Uid,Record ID (stable; gaps = removed duplicate Ilish records 118 and 180)
+fish_prices_clean.csv,Visit,1 or 2
+fish_prices_clean.csv,Period,Survey period: Feb 2026 / May-Jun 2026 / Aug-Sep 2026
+fish_prices_clean.csv,Survey_date,Date read from the survey sheet (YYYY-MM-DD)
+fish_prices_clean.csv,Date_quality,"How reliable the date is (clear, checked by author, phone scan, day unclear)"
+fish_prices_clean.csv,Upazila,Upazila of the market (final map)
+fish_prices_clean.csv,Upazila_in_original_data,Upazila as written in the original Excel (kept for audit)
+fish_prices_clean.csv,Market_clean / Market,Final market name (matches market_metadata.csv)
+fish_prices_clean.csv,Name_as_recorded,Trader name written on the sheet
+fish_prices_clean.csv,Local_name,Bangla local name used in species_metadata
+fish_prices_clean.csv,Species,Scientific name (final) or unresolved/non-indigenous label
+fish_prices_clean.csv,Family / Order,Family and order of the species
+fish_prices_clean.csv,Origin,"Native FW = indigenous freshwater; Exotic, Marine, Estuarine, Unresolved = excluded"
+fish_prices_clean.csv,Native_FW,1 = indigenous freshwater record used in the analysis
+fish_prices_clean.csv,Price_raw / Price_min / Price_max / Price_mid,"Quoted price BDT/kg as written, its lower and upper value, and midpoint (analysis value)"
+fish_prices_clean.csv,Price_USD,Price_mid in USD at 122.8 BDT/USD
+fish_prices_clean.csv,Flags,Data-quality notes for the record
+fish_prices_clean.csv,Quantity_kg_sheet,Quantity written on the sheet (kg)
+fish_prices_clean.csv,Source_sheet,Source of fish written on the sheet
+fish_prices_clean.csv,Farm_source_sheet,"1 = sheet gives a farm/Project source, 0 = other, blank = none written"
+fish_prices_clean.csv,Price_on_sheet / Price_matches_sheet,Price typed from the sheet and whether it equals the Excel price (yes/no/blank)
+market_metadata.csv,Market_ID,Number used on the map
+market_metadata.csv,Upazila / Market,Upazila and market name (final map)
+market_metadata.csv,Name_in_price_data,Name used in the original price file
+market_metadata.csv,Latitude / Longitude,Decimal degrees (WGS84)
+market_metadata.csv,Coord_status,Source/status of coordinates
+market_metadata.csv,Coord_note,Note on the coordinate
+market_metadata.csv,Visit / Survey_date / Date_quality / Period,"Visit, date and period (blank for markets with no price data)"
+market_metadata.csv,Price_records / Native_records / Native_species,"Counts of records, indigenous records, indigenous species"
+market_metadata.csv,Surveyed,yes = has price data
+market_metadata.csv,Market_type ... Storage,Seller-sheet answers (one seller per market)
+species_metadata.csv,Species / Authority,Scientific name and author
+species_metadata.csv,Local_name / English_name,Bangla and English common name
+species_metadata.csv,Family / Order,Classification
+species_metadata.csv,Records / Markets / Visits,"Records, markets and visits in which found"
+species_metadata.csv,Min / Max / Mean / Median / SD,Price summary BDT/kg
+species_metadata.csv,Occurrence_%,% of the 19 markets with price data
+species_metadata.csv,Availability,"Common >=50, Few 25-49, Rare 10-24, Very rare <10"
+species_metadata.csv,IUCN_BD_2015,Red List of Bangladesh 2015 status
+species_metadata.csv,Price_class_USD,"Low <=3, Medium 3-8, High 8-12, Very high >12 USD/kg"
+market_coordinates_final.csv,"No, Upazila, Market, Latitude, Longitude, Status, Note",Final 19 visited-market positions used for the map
+visit1_seller_sections.csv,Market ... Storage,"Seller sections A-G of the 13 visit-1 sheets, typed from scans and corrected by the author; Condition was lost in typing"
+visit2_species_rows.csv,"Market, Upazila, Page, Row_no",Position on the scan
+visit2_species_rows.csv,"Local_name, Quantity_*, Price_as_written, Source_as_written, Farm_source, Confidence",Row content from the visit-2 sheets
+fish_prices_clean.csv,Quantity_min_kg / Quantity_max_kg,"Numeric lower and upper quantity (kg); ranges are written ""10 to 15"" so Excel does not turn them into dates"
+market_metadata.csv,Sellers_in_market / Sellers_min / Sellers_max,"Number of fish sellers in the market (persons), written ""5 to 10"", with numeric minimum and maximum"
+market_metadata.csv,Market (all files),"Final name of the market, with Bazar added to every name except MP Market"
