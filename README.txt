@@ -1,15 +1,17 @@
 Data and R code: Indigenous fish diversity, availability and market price in the fish markets of Narsingdi district, Bangladesh
 ==========================================================================================================================
 
-Authors: Umme Khadiza, Jenuk Akter, Md. Nazmus Sakib, Ruhul Amin Rifat, Kazi Ahsan Habib
+Authors: Umme Khadiza, Jenuk Akter, Md. Nazmus Sakib, Ruhul Amin Rifat
 Department of Fisheries Biology and Genetics, Sher-e-Bangla Agricultural University, Dhaka, Bangladesh
-Contact: Kazi Ahsan Habib, habibka@sau.edu.bd
+Contact: Umme Khadiza, ummekhadiza@sau.edu.bd
 
 WHAT THIS ARCHIVE CONTAINS
   Survey: 19 fish markets in six upazilas of Narsingdi district, February-September 2026.
   185 price records (one price quote per species per market, BDT per kg); 164 are indigenous freshwater fishes
   (35 species). Each market was surveyed once: 13 markets in round 1 and 6 different markets in round 2.
   One seller per market also answered a short questionnaire (19 sellers). No seller names or phone numbers are included.
+  The filled paper sheets contain personal details and are not shared; they are held by the Department of Fisheries
+  Biology and Genetics, SAU, and can be consulted on reasonable request.
 
 DATA FILES
   fish_prices_clean.csv          price records (one row per market x species)
@@ -19,6 +21,8 @@ DATA FILES
   visit1_seller_sections.csv     seller questionnaire answers transcribed from the round-1 survey sheets
   visit2_species_rows.csv        species rows transcribed from the round-2 survey sheets
   data_dictionary.csv            meaning of every column
+  survey_questionnaire_blank.pdf blank seller questionnaire and species inventory form used in the survey
+  Supplementary_Figure_1.pdf     photographs of fish lots used for identification (no people shown)
   validation_log.csv             log of the data checks and corrections made against the survey sheets
 
 CODE

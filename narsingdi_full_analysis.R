@@ -110,7 +110,7 @@ write_csv(by_order, "tables/species_by_order.csv"); write_csv(by_family, "tables
 f2 <- ggplot(by_order, aes(Species, fct_reorder(Order, Species))) + geom_col(fill = "#1b7f79", width = .7) +
   geom_text(aes(label = paste0(Species, " (", Percent, "%)")), hjust = -.1, size = 3.3) +
   scale_x_continuous(expand = expansion(mult = c(0, .25))) +
-  labs(x = "Number of species", y = NULL, title = "Species richness by order") +
+  labs(x = "Number of species", y = NULL) +
   theme(axis.text.y = element_text(face = "plain"))
 save_fig(f2, "fig2_orders.png", 6.5, 3.6)
 
@@ -126,7 +126,7 @@ cols_av <- c(Common = "#1b7f79", Few = "#7fb8b3", Rare = "#e9b44c", `Very rare` 
 f3 <- avail %>% slice_head(n = 22) %>%
   ggplot(aes(Occurrence, fct_reorder(Species, Occurrence), fill = Availability)) + geom_col(width = .75) +
   scale_fill_manual(values = cols_av) +
-  labs(x = paste0("Occurrence (% of ", n_mkt, " markets)"), y = NULL, title = "Availability of the 22 most widespread species")
+  labs(x = paste0("Occurrence (% of ", n_mkt, " markets)"), y = NULL)
 save_fig(f3, "fig3_availability.png", 6.8, 5.4)
 
 # ================================================================ 4. PRICES
@@ -154,7 +154,7 @@ f5 <- nat %>% filter(Species %in% common_sp) %>%
   ggplot(aes(Price_mid, fct_reorder(Species, Price_mid, .fun = median))) +
   stat_summary(fun = median, geom = "crossbar", width = .6, fatten = 1, colour = "black", fun.min = median, fun.max = median) +
   geom_jitter(aes(colour = Upazila), height = .15, size = 2, alpha = .85) + scale_colour_manual(values = pal) +
-  labs(x = "Retail price (BDT/kg)", y = NULL, title = "Price range of the most frequently recorded species", subtitle = "Black bar = median")
+  labs(x = "Retail price (BDT/kg)", y = NULL)
 save_fig(f5, "fig5_price_range.png", 7.5, 5)
 
 hm <- nat %>% filter(Species %in% (avail %>% slice_head(n = 14) %>% pull(Species))) %>%
@@ -165,7 +165,7 @@ f6 <- ggplot(hm, aes(Upazila, fct_reorder(Species, Mean, .fun = mean, na.rm = TR
   geom_text(aes(label = round(Mean)), colour = "black", size = 3, na.rm = TRUE) +   # one text colour for every tile
   scale_fill_gradient(low = "#fff3d6", high = "#e08a2c", name = "BDT/kg", na.value = "grey93") +  # light palette: black text is readable on all tiles
   scale_x_discrete(drop = FALSE) +
-  labs(x = NULL, y = NULL, title = "Mean price by species and upazila", caption = "Grey tile = species not recorded in that upazila") +
+  labs(x = NULL, y = NULL, caption = "Grey tile = species not recorded in that upazila") +
   theme(axis.text.x = element_text(angle = 30, hjust = 1))
 save_fig(f6, "fig6_heatmap.png", 7, 5)
 
@@ -180,7 +180,7 @@ print(wilcox.test(vis$Visit1, vis$Visit2, paired = TRUE, exact = FALSE))
 f7 <- vis %>% pivot_longer(c(Visit1, Visit2), names_to = "Visit", values_to = "Mean") %>%
   ggplot(aes(Mean, fct_reorder(Species, Mean))) + geom_line(aes(group = Species), colour = "grey60") +
   geom_point(aes(colour = Visit), size = 2.6) + scale_colour_manual(values = c(Visit1 = "#0072B2", Visit2 = "#D55E00")) +
-  labs(x = "Mean retail price (BDT/kg)", y = NULL, title = paste0("Mean price in the two survey rounds (", nrow(vis), " species in both)"))
+  labs(x = "Mean retail price (BDT/kg)", y = NULL)
 save_fig(f7, "fig7_visits.png", 6.8, 5.2)
 
 # species-adjusted price index (price / species median) lets cheap and expensive species be pooled
@@ -231,25 +231,25 @@ print(chk %>% filter(IUCN_BD_2015 %in% c("VU", "EN")) %>% select(Species, IUCN_B
 f8a <- ggplot(status, aes(IUCN_BD_2015, n, fill = IUCN_BD_2015)) + geom_col(show.legend = FALSE) + geom_text(aes(label = n), vjust = -.4) +
   scale_fill_manual(values = c(LC = "#7fb8b3", NT = "#e9b44c", VU = "#e07b39", EN = "#b2182b")) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
-  labs(x = NULL, y = "Species", title = "Red List of Bangladesh status")
+  labs(x = NULL, y = "Species")
 f8b <- sp_sum %>% count(Price_class) %>% ggplot(aes(Price_class, n)) + geom_col(fill = "#3b6fb6") +
   geom_text(aes(label = n), vjust = -.4) + scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
-  labs(x = NULL, y = NULL, title = "Price class (BDT/kg)", caption = "Class limits follow Nadia et al. (2022): USD 3, 8, 12 per kg at 122.8 BDT/USD") +
+  labs(x = NULL, y = NULL, caption = "Class limits follow Nadia et al. (2022): USD 3, 8, 12 per kg at 122.8 BDT/USD") +
   theme(axis.text.x = element_text(size = 7))
-save_fig(f8a + f8b, "fig8_status_price.png", 8, 3.4)
+save_fig((f8a + f8b) + plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")"), "fig8_status_price.png", 8, 3.4)
 
 # ================================================================ 9. RICHNESS AMONG MARKETS
 rich <- nat %>% group_by(Market, Upazila, Visit) %>% summarise(Species = n_distinct(Species), .groups = "drop")
 write_csv(rich, "tables/richness_by_market.csv")
 f4 <- ggplot(rich, aes(Species, fct_reorder(Market, Species), fill = Upazila)) + geom_col() + scale_fill_manual(values = pal) +
-  labs(x = "Indigenous species recorded", y = NULL, title = "Species richness by market") + theme(axis.text.y = element_text(face = "plain"))
+  labs(x = "Indigenous species recorded", y = NULL) + theme(axis.text.y = element_text(face = "plain"))
 save_fig(f4, "fig4_market_richness.png", 6.5, 5)
 
 pa <- nat %>% distinct(Market, Species) %>% mutate(v = 1) %>%
   pivot_wider(names_from = Species, values_from = v, values_fill = 0) %>% column_to_rownames("Market")
 hc <- hclust(vegdist(pa, method = "jaccard", binary = TRUE), "average")
 png("figures/fig9_market_dendrogram.png", 2100, 1500, res = 300)
-plot(hc, main = "Similarity of species composition among markets (Jaccard)", xlab = "", sub = "", cex = .8); dev.off()
+plot(hc, main = "", xlab = "", sub = "", cex = .8); dev.off()
 
 # species accumulation: expected richness as markets are added (exact method = no random permutations, same result every run)
 sp_est <- specpool(pa); print(sp_est)                 # Chao2 / jackknife / bootstrap estimates of total richness
@@ -262,7 +262,7 @@ f10a <- ggplot(acc_df, aes(Markets, Species)) +
   annotate("text", x = 1, y = sp_est$chao + 1.5, hjust = 0, size = 3.3,
            label = paste0("Chao2 estimate = ", round(sp_est$chao, 1), " species")) +
   scale_x_continuous(breaks = seq(1, n_mkt, 2)) + expand_limits(y = 0) +
-  labs(x = "Markets sampled", y = "Cumulative indigenous species", title = "Species accumulation curve") +
+  labs(x = "Markets sampled", y = "Cumulative indigenous species") +
   theme(axis.text.y = element_text(face = "plain"))
 save_fig(f10a, "fig10_species_accumulation.png", 6, 4.5)
 write_csv(as_tibble(sp_est), "tables/species_richness_estimate_chao2.csv")
@@ -271,7 +271,7 @@ write_csv(as_tibble(sp_est), "tables/species_richness_estimate_chao2.csv")
 f1 <- ggplot(mkt %>% mutate(Surveyed = factor(Surveyed)), aes(Longitude, Latitude, colour = Upazila, shape = Surveyed)) +
   geom_point(size = 3) + geom_text_repel(aes(label = Market_ID), size = 3, show.legend = FALSE) +
   scale_colour_manual(values = pal) + scale_shape_manual(values = c(yes = 16, `no price data` = 1)) + coord_quickmap() +
-  labs(title = "Market locations (numbers = Market_ID in market_metadata.csv)")
+  labs(x = "Longitude", y = "Latitude")
 save_fig(f1, "fig1_locations_quick.png", 7, 5.5)         # quick check; publication map = the map script below
 
 v2 <- mkt %>% filter(Visit %in% c(1, 2))      # seller sections typed for both visits (one seller per market)
@@ -280,7 +280,7 @@ for (v in c("Size_class", "Availability_5y", "Demand", "Demand_change", "Main_re
   cat("\n", v, "\n"); print(count(v2, .data[[v]]))
 }
 f9 <- v2 %>% count(Demand) %>% ggplot(aes(fct_relevel(Demand, "Moderate", "High", "Very high"), n)) +
-  geom_col(fill = "#3b6fb6", width = .6) + labs(x = "Seller rating of demand", y = "Markets", title = "Seller-reported demand (19 sellers)") +
+  geom_col(fill = "#3b6fb6", width = .6) + labs(x = "Seller rating of demand", y = "Markets") +
   theme(axis.text.y = element_text(face = "plain"))
 save_fig(f9, "fig11_demand.png", 5.5, 3.5)
 
@@ -324,8 +324,7 @@ v <- bs(idx); print(round(c(Estimate = diff_vis(idx), Lower = unname(quantile(v,
 sink()                                                       # end of bootstrap_output.txt
 f10 <- ci_sp %>% ggplot(aes(Estimate, fct_reorder(Species, Estimate))) +
   geom_pointrange(aes(xmin = Lower, xmax = Upper), colour = "#1b7f79") +
-  labs(x = "Median retail price (BDT/kg) with market-bootstrap 95% CI", y = NULL,
-       title = "Price of species recorded in at least four markets")
+  labs(x = "Median retail price (BDT/kg) with market-bootstrap 95% CI", y = NULL)
 save_fig(f10, "fig12_price_ci.png", 7, 4.8)
 
 # ================================================================ 11. STUDY-AREA MAP (Figure 1)
